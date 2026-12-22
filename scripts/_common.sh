@@ -157,6 +157,33 @@ apply_system_config() {
  
 }
 
+##############################
+### upgrade from 9.4.0
+##############################
+ynh_rabbitmq_remove_vhost() {
+    rabbitmqctl delete_user "$rabbitmq_user"
+    rabbitmqctl delete_vhost "$rabbitmq_vhost"
+}
+
+ynh_remove_old_services() {
+    for service in "$app-converter" "$app-docservice" "$app-metrics" "$app"; do
+        if ynh_hide_warnings yunohost service status "$service" >/dev/null; then
+            yunohost service remove "$service"
+        fi
+        ynh_config_remove_systemd "$service"
+    done
+}
+
+ynh_purge_old_versions() {
+    if dpkg --compare-versions "$YNH_CURRENT_VERSION" lt "9.4.0~ynh1"; then
+        ynh_rabbitmq_remove_vhost
+        ynh_remove_old_services
+    fi
+}
+
+##############################
+##############################
+
 configure_redis() {
     redis_db=$(ynh_app_setting_get --app="$app" --key=redis_db)
     if [[ "$redis_db" == "" ]]; then
