@@ -78,9 +78,6 @@
       "secretString": "__SECURE_LINK_SECRET__"
     }
   },
-  "rabbitmq": {
-    "url": "amqp://__RABBITMQ_USER__:__RABBITMQ_PWD__@localhost/__RABBITMQ_VHOST__"
-  },
   "FileConverter": {
       "converter": {
           "signing": {
