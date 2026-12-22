@@ -63,12 +63,6 @@ if [[ "$rebuild_without_limitations" == "1" ]] ; then
     compile
 fi
 
-#=================================================
-# SETUP RABBIT MQ VHOST
-#=================================================
-ynh_script_progression "Configuring rabbitmq vhost $app..."
-
-ynh_rabbitmq_setup_vhost
 
 #=================================================
 # SETUP REDIS DB
