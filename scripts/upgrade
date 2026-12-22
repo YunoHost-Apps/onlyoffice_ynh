@@ -37,12 +37,11 @@ if dpkg-query --show onlyoffice-documentserver &> /dev/null; then
     ynh_hide_info ynh_safe_rm "/var/lib/onlyoffice"
     ynh_hide_info ynh_safe_rm "/etc/onlyoffice"
 
-if ynh_app_upgrading_from_version_before 10.0.0~ynh1; then
-    for service in "converter" "docservice" "metrics"; do
-        if yunohost service status "$app-$service" >/dev/null 2>&1; then
-            yunohost service remove "$app-$service"
+    for service in "ds-converter" "ds-docservice" "ds-metrics"; do
+        if yunohost service status "$service" >/dev/null 2>&1
+        then
+            yunohost service remove "$service"
         fi
-        ynh_config_remove_systemd "$app-$service"
     done
 fi
 
