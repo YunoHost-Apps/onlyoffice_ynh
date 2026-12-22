@@ -134,7 +134,126 @@ compile() {
 }
 
 add_services_in_ynh() {
-    for service in "converter" "docservice" "metrics"; do
+    for service in "converter" "#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# STOP SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Stopping $app's systemd service..."
+
+# IMPORTANT: This is not optional, cause this run the routine 
+# prepare4shutdown and save all the current opened document. 
+ynh_systemctl --service="$app" --action="stop"
+
+#=================================================
+# ENSURE DOWNWARD COMPATIBILITY
+#=================================================
+ynh_script_progression "Ensuring downward compatibility..."
+
+ynh_app_setting_set_default --key=allowed_urls --value="https://${nextclouddomain:-}"
+init_settings
+
+# Remove old install made by .deb
+if dpkg-query --show onlyoffice-documentserver &> /dev/null; then
+
+    documentserver-prepare4shutdown.sh
+    ynh_backup_if_checksum_is_different --file="/etc/onlyoffice/documentserver/default.json"
+    ynh_backup_if_checksum_is_different --file="/etc/onlyoffice/documentserver/local.json"
+    _ynh_apt purge onlyoffice-documentserver
+    ynh_hide_info ynh_safe_rm "/etc/apt/sources.list.d/onlyoffice.list"
+    ynh_hide_info ynh_safe_rm "/etc/apt/sources.list.d/nodesource.list"
+    ynh_hide_info ynh_safe_rm "/var/lib/dpkg/info/onlyoffice-documentserver.prerm"
+    ynh_hide_info ynh_safe_rm "/var/lib/onlyoffice"
+    ynh_hide_info ynh_safe_rm "/etc/onlyoffice"
+
+    for service in "ds-converter" "ds-docservice" "ds-metrics"; do
+        if yunohost service status "$service" >/dev/null 2>&1
+        then
+            yunohost service remove "$service"
+        fi
+    done
+fi
+
+#=================================================
+# DOWNLOAD, CHECK AND UNPACK SOURCE
+#=================================================
+ynh_script_progression "Upgrading $app..."
+
+setup_sources
+
+#=================================================
+# COMPILE ONLYOFFICE
+#=================================================
+
+if [[ "$rebuild_without_limitations" == "1" ]] ; then
+    ynh_script_progression "Compiling $app..."
+
+    compile
+fi
+
+#=================================================
+# SETUP REDIS DB
+#=================================================
+ynh_script_progression "Configuring Redis db..."
+
+configure_redis
+
+#=================================================
+# UPDATE A CONFIG FILE
+#=================================================
+ynh_script_progression "Updating a configuration file..."
+
+ynh_config_add --template="local.json" --destination="$conf_dir/local.json"
+chmod 400 "$conf_dir/local.json"
+chown "$app:$app" "$conf_dir/local.json"
+
+pushd "$install_dir"
+    ynh_hide_warnings openssl req -x509 -newkey rsa:2048 \
+    -keyout onlyoffice.key \
+    -out onlyoffice.crt \
+    -days 3650 \
+    -nodes \
+    -subj "/C=/ST=/L=/O=/OU=/CN=onlyoffice"
+    openssl pkcs12 -export \
+    -out onlyoffice.pfx \
+    -inkey onlyoffice.key \
+    -in onlyoffice.crt \
+    -password pass:
+    mv onlyoffice.pfx $install_dir/documentserver/server/FileConverter/
+popd 
+
+#=================================================
+# REAPPLY SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Upgrading system configurations related to $app..."
+
+apply_system_config
+
+#=================================================
+# REGENERATE FONTS AND FLUSH CACHE
+#=================================================
+ynh_script_progression "Generating fonts and flushing cache..."
+
+ynh_hide_warnings $install_dir/bin/documentserver-generate-allfonts.sh
+
+#=================================================
+# START SERVICES
+#=================================================
+
+ynh_systemctl --action=restart --service="$app" 
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Upgrade of $app completed"" "metrics"; do
         systemctl enable "$app-$service.service" --quiet
         yunohost service add "$app-$service" --description="$app $service" --log="/var/log/$app/$service.log"
     done
@@ -176,25 +295,6 @@ configure_redis() {
 # EXPERIMENTAL HELPERS
 #=================================================
 
-ynh_rabbitmq_setup_vhost() {
-    ynh_hide_warnings rabbitmqctl delete_user "guest" || true
-    rabbitmq_user=$app
-    rabbitmq_vhost=$app
-    rabbitmq_pwd=$(ynh_app_setting_get --app="$app" --key=rabbitmq_pwd)
-    rabbitmq_pwd=${rabbitmq_pwd:-$(ynh_string_random)}
-    ynh_app_setting_set --app="$app" --key=rabbitmq_user --value="$rabbitmq_user"
-    ynh_app_setting_set --app="$app" --key=rabbitmq_vhost --value="$rabbitmq_vhost"
-    ynh_app_setting_set --app="$app" --key=rabbitmq_pwd --value="$rabbitmq_pwd"
-    ynh_hide_warnings rabbitmqctl add_user "$rabbitmq_user" "$rabbitmq_pwd" || true
-    rabbitmqctl set_user_tags "$rabbitmq_user" administrator || true
-    rabbitmqctl add_vhost "$rabbitmq_vhost" || true
-    rabbitmqctl set_permissions -p "$rabbitmq_vhost" "$rabbitmq_user" ".*" ".*" ".*"
-}
-
-ynh_rabbitmq_remove_vhost() {
-    rabbitmqctl delete_user "$rabbitmq_user"
-    rabbitmqctl delete_vhost "$rabbitmq_vhost"
-}
 
 ynh_hide_info() {
     OLD_YNH_STDINFO=$YNH_STDINFO
