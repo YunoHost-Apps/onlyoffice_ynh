@@ -31,9 +31,12 @@ ynh_safe_rm "/etc/cron.d/$app"
 #=================================================
 ynh_script_progression "Removing Rabbitmq vhost $app..."
 
+
 ynh_rabbitmq_remove_vhost() {
+if dpkg --compare-versions "$YNH_CURRENT_VERSION" lt "9.4.0~ynh1"; then
     rabbitmqctl delete_user "$rabbitmq_user"
     rabbitmqctl delete_vhost "$rabbitmq_vhost"
+fi
 }
 
 #=================================================
