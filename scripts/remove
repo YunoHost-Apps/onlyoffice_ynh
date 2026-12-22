@@ -31,7 +31,10 @@ ynh_safe_rm "/etc/cron.d/$app"
 #=================================================
 ynh_script_progression "Removing Rabbitmq vhost $app..."
 
-ynh_rabbitmq_remove_vhost
+ynh_rabbitmq_remove_vhost() {
+    rabbitmqctl delete_user "$rabbitmq_user"
+    rabbitmqctl delete_vhost "$rabbitmq_vhost"
+}
 
 #=================================================
 # REMOVE REDIS DB
