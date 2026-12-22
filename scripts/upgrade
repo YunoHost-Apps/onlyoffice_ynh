@@ -45,6 +45,7 @@ if dpkg-query --show onlyoffice-documentserver &> /dev/null; then
     done
 fi
 
+# upgrade from <=9.4.0
 ynh_purge_old_versions
 
 #=================================================
