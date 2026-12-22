@@ -134,7 +134,8 @@ compile() {
 }
 
 add_services_in_ynh() {
-
+    systemctl enable "$app.service" --quiet
+    yunohost service add "$app" --description="$app" --log="/var/log/$app/$app.log"
 }
 
 apply_system_config() {
@@ -142,10 +143,7 @@ apply_system_config() {
     ynh_config_add_nginx
 
     # Create a dedicated systemd config
-    ynh_config_add_systemd --service="$app"
-    for service in "converter" "docservice" "metrics"; do
-        ynh_config_add_systemd --service="$app-$service" --template="$service.service"
-    done
+    ynh_config_add_systemd --service="$app" --template=docservice.service
     add_services_in_ynh
     chown -R "$app:$app" "/var/log/$app/"
 
