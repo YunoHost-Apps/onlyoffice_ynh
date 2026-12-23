@@ -103,9 +103,9 @@ setup_sources() {
     ynh_replace --match=".*/etc/nginx/includes/ds-cache.conf.*" --replace='sed "/set $cache_tag /s/.*/set \$cache_tag \"$HASH\";/" /etc/nginx/conf.d/'$domain'.d/'$app'.conf' --file="$install_dir/bin/documentserver-flush-cache"
     ynh_replace --match="documentserver-flush-cache" --replace="$install_dir/bin/documentserver-flush-cache" --file="$install_dir/bin/documentserver-generate-allfonts"
     ynh_replace --match="documentserver-static-gzip" --replace="$install_dir/bin/documentserver-static-gzip" --file="$install_dir/bin/documentserver-generate-allfonts"
-    ynh_hide_info ynh_safe_rm "$conf_dir/nginx/ds.conf"
+    ynh_hide_info "$conf_dir/nginx/ds.conf"
     ln -s /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/ds.conf"
-    ynh_hide_info ynh_safe_rm "$conf_dir/nginx/includes/ds-docservice.conf"
+    ynh_hide_info "$conf_dir/nginx/includes/ds-docservice.conf"
     ln -s /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/includes/ds-docservice.conf"
 
 }
@@ -127,7 +127,7 @@ compile() {
     sed -i 's/isSupportEditFeature=()=>!1/isSupportEditFeature=()=>!0/g' $install_dir/documentserver/web-apps/apps/*/mobile/dist/js/app.js
     
     # Avoid taking up space unnecessarily
-    ynh_hide_info ynh_safe_rm "$install_dir/src"
+    ynh_hide_info "$install_dir/src"
 }
 
 add_services_in_ynh() {
@@ -176,6 +176,7 @@ ynh_purge_old_versions() {
      if ynh_app_upgrading_from_version_before 10.0.0~ynh1; then
         ynh_rabbitmq_remove_vhost
         ynh_remove_old_services
+        ynh_safe_rm /var/log/$app/*
     fi
 }
 
