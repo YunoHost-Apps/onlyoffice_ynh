@@ -56,7 +56,7 @@
   "FileConverter": {
       "converter": {
           "signing": {
-            "keyStorePath": "../documentserver/server/FileConverter/onlyoffice.pfx",
+            "keyStorePath": "__INSTALL_DIR__/documentserver/server/FileConverter/onlyoffice.pfx",
             "keyStorePassword": ""
           }
       }
