@@ -17,7 +17,8 @@ test_format = 1.0
     # -------------------------------
     # Commits to test upgrade from
     # -------------------------------
-
+    test_upgrade_from.fb306d5571629802992b210ad8acd62532a0da03.name = "Upgrade from 9.4.0~ynh1"
+    
     #[default.test_upgrade_from.6fad960ef104f0d96ebd38c3577330efd2c4ed57]
     #name = "8.0.1~ynh1"
     #args.domain = "domain.tld"
