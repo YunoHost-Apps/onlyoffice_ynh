@@ -105,19 +105,19 @@ ram.runtime = "800M"
 
     [resources.apt]
     packages = [
-        "postgresql",
-        "postgresql-contrib",
-        "libstdc++6",
-        "rabbitmq-server",
-        "redis",
-        "redis-tools",
+        #"postgresql",
+        #"postgresql-contrib",
+        #"libstdc++6",
+        #"rabbitmq-server",
+        #"redis",
+        #"redis-tools",
         "libcurl4-openssl-dev",
         "binutils",
         #"ttf-mscorefonts-installer",
     ]
 
-    [resources.database]
-    type = "postgresql"
+#    [resources.database]
+#    type = "postgresql"
 
     [resources.nodejs]
     version = "24"
