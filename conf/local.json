@@ -4,15 +4,6 @@
       "server": {
             "port": __PORT__
       },
-        "optionsCluster": {},
-        "iooptions": {
-            "lazyConnect": true
-        },
-        "iooptionsClusterNodes": [],
-        "iooptionsClusterOptions": {
-            "lazyConnect": true
-        }
-      },
       "request-filtering-agent" : {
         "allowPrivateIPAddress": true,
         "allowMetaIPAddress": false
