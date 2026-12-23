@@ -75,14 +75,6 @@ setup_sources() {
     mkdir -p "$install_dir/documentserver/fonts"
     ynh_safe_rm "$install_dir/deb"
 
-    # We use sources in order to recompile binary
-    if [[ "$rebuild_without_limitations" == "1" ]] ; then
-        ynh_setup_source --source_id="src" --dest_dir="$install_dir/src"
-        ynh_replace --match="const buildVersion = " --replace="const buildVersion = '${YNH_APP_MANIFEST_VERSION%%~*}';" --file="$install_dir/src/Common/sources/commondefines.js"
-    buildNumber=$(ynh_read_manifest "resources.sources.src.url"| sed "s/\.tar\.gz//" | grep -Eo "[0-9]+$")
-        ynh_replace --match="const buildNumber = " --replace="const buildNumber = '$buildNumber';" --file="$install_dir/src/Common/sources/commondefines.js"
-        ynh_replace --match="const buildDate = " --replace="const buildDate = '$( date +%F )';" --file="$install_dir/src/Common/sources/license.js"
-    fi
     set_permissions
 
     #ynh_setup_source --source_id="fonts" --dest_dir="/usr/share/fonts/custom/" 
@@ -100,8 +92,8 @@ setup_sources() {
         ynh_replace --match="/var/www/onlyoffice/" --replace="$install_dir/" --file="$install_dir/bin/$script"
         ynh_replace --match="/etc/onlyoffice/documentserver" --replace="$conf_dir" --file="$install_dir/bin/$script"
         ynh_replace --match="ds:ds" --replace="$app:$app" --file="$install_dir/bin/$script"
-        ynh_replace --match="ds-docservice" --replace="$app-docservice" --file="$install_dir/bin/$script"
-        ynh_replace --match="ds-converter" --replace="$app-converter" --file="$install_dir/bin/$script"
+        ynh_replace --match="ds-docservice" --replace="$app" --file="$install_dir/bin/$script"
+        ynh_replace --match="ds-converter" --replace="$app" --file="$install_dir/bin/$script"
     done
     ynh_replace --match="localhost:8000" --replace="localhost:$port" --file="$install_dir/bin/documentserver-prepare4shutdown.sh"
 
