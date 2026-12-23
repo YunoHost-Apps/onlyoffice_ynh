@@ -7,21 +7,12 @@
 source _common.sh
 source /usr/share/yunohost/helpers
 
-ynh_purge_old_versions
-
 ynh_config_remove_systemd
 
 ynh_config_remove_nginx
 
 ynh_safe_rm "/etc/cron.d/$app"
 
-
-#=================================================
-# REMOVE REDIS DB
-#=================================================
-ynh_script_progression "Removing Redis db..."
-
-ynh_redis_remove_db $redis_db
 
 #=================================================
 # REMOVE VARIOUS FILES
