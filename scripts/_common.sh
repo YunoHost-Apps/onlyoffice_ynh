@@ -167,7 +167,8 @@ ynh_remove_old_services() {
 }
 
 ynh_purge_old_versions() {
-    if dpkg --compare-versions "$YNH_CURRENT_VERSION" lt "9.4.0~ynh1"; then
+    # if dpkg --compare-versions "$YNH_CURRENT_VERSION" le "10.0.1~ynh1"; then
+     if ynh_app_upgrading_from_version_before 10.0.0~ynh1; then
         ynh_rabbitmq_remove_vhost
         ynh_remove_old_services
     fi
