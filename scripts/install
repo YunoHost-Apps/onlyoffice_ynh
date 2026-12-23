@@ -24,17 +24,11 @@ setup_sources
 # COMPILE ONLYOFFICE
 #=================================================
 
-if [[ "$rebuild_without_limitations" == "1" ]] ; then
-    ynh_script_progression "Compiling $app..."
-    compile
-fi
+#if [[ "$rebuild_without_limitations" == "1" ]] ; then
+#    ynh_script_progression "Compiling $app..."
+#    compile
+#fi
 
-#=================================================
-# SETUP REDIS DB
-#=================================================
-ynh_script_progression "Configuring Redis db..."
-
-configure_redis
 
 #=================================================
 # APP INITIAL CONFIGURATION
@@ -59,16 +53,6 @@ pushd "$install_dir"
     -password pass:
     mv onlyoffice.pfx $install_dir/documentserver/server/FileConverter/
 popd 
-
-#=================================================
-# SETUP DATABASE
-#=================================================
-ynh_script_progression "Populating postgresql database $app..."
-
-db_dump="$install_dir/documentserver/server/schema/postgresql/createdb.sql"
-echo "alter table doc_changes owner to $app;" >> $db_dump
-echo "alter table task_result owner to $app;" >> $db_dump
-ynh_psql_db_shell $app < "$install_dir/documentserver/server/schema/postgresql/createdb.sql"
 
 #=================================================
 # SYSTEM CONFIGURATION
