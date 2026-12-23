@@ -36,7 +36,7 @@ chown -R $app:www-data "$data_dir"
 #=================================================
 # SETUP REDIS DB
 #=================================================
-"ynh_script_progression "Configuring Redis db..."
+#ynh_script_progression "Configuring Redis db..."
 
 #configure_redis
 #ynh_write_var_in_file --file="$install_dir/config/local.json" --key="database" --value="$redis_db" --after="redis"
