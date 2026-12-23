@@ -75,6 +75,9 @@ setup_sources() {
     mkdir -p "$install_dir/documentserver/fonts"
     ynh_safe_rm "$install_dir/deb"
 
+        # Activate smartphone editor
+    sed -i 's/isSupportEditFeature=()=>!1/isSupportEditFeature=()=>!0/g' $install_dir/documentserver/web-apps/apps/*/mobile/dist/js/app.js
+
     set_permissions
 
     #ynh_setup_source --source_id="fonts" --dest_dir="/usr/share/fonts/custom/" 
@@ -104,6 +107,7 @@ setup_sources() {
     ln -s /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/ds.conf"
     ynh_hide_info ynh_safe_rm "$conf_dir/nginx/includes/ds-docservice.conf"
     ln -s /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/includes/ds-docservice.conf"
+
 }
 
 compile() {
