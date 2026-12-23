@@ -1,8 +1,7 @@
 [Unit]
 Description=Docs Docservice
 PartOf=__APP__.service
-After=network.target syslog.target redis-server.service 
-Wants=redis-server.service
+After=network.target syslog.target
 
 [Service]
 Type=simple
