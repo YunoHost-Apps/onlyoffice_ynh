@@ -72,6 +72,7 @@ ynh_hide_warnings $install_dir/bin/documentserver-generate-allfonts.sh
 #=================================================
 # START SERVICES
 #=================================================
+ynh_script_progression "Starting $app service..."
 
 ynh_systemctl --action=start --service="$app" 
 
