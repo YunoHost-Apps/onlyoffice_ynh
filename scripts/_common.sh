@@ -176,7 +176,9 @@ ynh_purge_old_versions() {
      if ynh_app_upgrading_from_version_before 10.0.0~ynh1; then
         ynh_rabbitmq_remove_vhost
         ynh_remove_old_services
-        ynh_safe_rm /var/log/$app/*
+        ynh_safe_rm "/var/log/$app/metrics"
+        ynh_safe_rm "/var/log/$app/docservice"
+        ynh_safe_rm "/var/log/$app/converter"
     fi
 }
 
