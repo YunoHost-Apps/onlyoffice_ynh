@@ -87,7 +87,7 @@ setup_sources() {
     ynh_store_file_checksum "$conf_dir/production-linux.json"
 
     # Hack for documentserver script
-    for script in $(ls "$install_dir/bin/" -type f)
+    for script in $(find "$install_dir/bin/" -type f)
     do
         ynh_replace --match="/var/www/onlyoffice/" --replace="$install_dir/" --file="$install_dir/bin/$script"
         ynh_replace --match="/etc/onlyoffice/documentserver" --replace="$conf_dir" --file="$install_dir/bin/$script"
