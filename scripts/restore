@@ -56,9 +56,6 @@ ynh_script_progression "Restoring system configurations related to $app..."
 
 ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 
-for service in "converter" "docservice" "metrics"; do
-    ynh_restore "/etc/systemd/system/$app-$service.service"
-done
 ynh_restore "/etc/systemd/system/$app.service"
 add_services_in_ynh
 ynh_restore "/etc/logrotate.d/$app"
