@@ -89,11 +89,11 @@ setup_sources() {
     # Hack for documentserver script
     for script in $(find "$install_dir/bin/" -type f)
     do
-        ynh_replace --match="/var/www/onlyoffice/" --replace="$install_dir/" --file="$install_dir/bin/$script"
-        ynh_replace --match="/etc/onlyoffice/documentserver" --replace="$conf_dir" --file="$install_dir/bin/$script"
-        ynh_replace --match="ds:ds" --replace="$app:$app" --file="$install_dir/bin/$script"
-        ynh_replace --match="ds-docservice" --replace="$app" --file="$install_dir/bin/$script"
-        ynh_replace --match="ds-converter" --replace="$app" --file="$install_dir/bin/$script"
+        ynh_replace --match="/var/www/onlyoffice/" --replace="$install_dir/" --file="$script"
+        ynh_replace --match="/etc/onlyoffice/documentserver" --replace="$conf_dir" --file="$script"
+        ynh_replace --match="ds:ds" --replace="$app:$app" --file="$script"
+        ynh_replace --match="ds-docservice" --replace="$app" --file="$script"
+        ynh_replace --match="ds-converter" --replace="$app" --file="$script"
     done
     ynh_replace --match="localhost:8000" --replace="localhost:$port" --file="$install_dir/bin/documentserver-prepare4shutdown.sh"
 
