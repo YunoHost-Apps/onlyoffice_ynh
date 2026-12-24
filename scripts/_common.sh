@@ -14,6 +14,12 @@ init_settings() {
     ynh_app_setting_set_default --key=jwt_secret --value="$(ynh_string_random --length=32)"
     ynh_app_setting_set_default --key=secure_link_secret --value="$(ynh_string_random)"
     ynh_app_setting_set_default --key=autoassembly_enable --value="true"
+        if [[ "$autoassembly_enable" == "0" ]]; then
+            autoassembly_enable=false
+        elif [[ "$autoassembly_enable" == "1" ]]; then
+            autoassembly_enable=true
+        fi
+    autoassembly_enable=${autoassembly_enable,,}
     ynh_app_setting_set_default --key=autoassembly_step --value="1m"
     ynh_app_setting_set_default --key=autoassembly_interval --value="3m"
 
