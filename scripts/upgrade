@@ -79,8 +79,6 @@ setup_sources
 ynh_script_progression "Updating a configuration file..."
 
 ynh_config_add --template="local.json" --destination="$conf_dir/local.json"
-    ynh_replace --match='"[Ff]alse"' --replace="false" --file="$install_dir/config/local.json" 
-    ynh_replace --match='"[Tt]rue"' --replace="true" --file="$install_dir/config/local.json" 
 chmod 400 "$conf_dir/local.json"
 chown "$app:$app" "$conf_dir/local.json"
 
