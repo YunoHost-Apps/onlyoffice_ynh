@@ -4,7 +4,7 @@ version = "1.0"
 
 [main.integration]
 name.en = "Integration"
-services = ["nginx", "__APP__-docservice"]
+services = ["nginx", "__APP__"]
 
 	[main.integration.allowed_urls]
 	ask.en = "List of web addresses authorized to integrate the OnlyOffice editor separated by space"
