@@ -52,3 +52,12 @@ services = ["__APP__-docservice"]
 	example = "1m"
 	pattern.regexp = '^\d+m$'
 	pattern.error = "Provide a value in minutes like '1m'"
+
+    [main.limitations]
+    name.en = "Limitations"
+    [main.limitations.phone_edition]
+	ask.en = "Allow edition on smartphone"
+	ask.fr = "Autoriser l'édition sur smartphone"
+	type = "boolean"
+    help.en = "After changing this setting you should trigger a force upgrade of this app by yourself to be effective." 
+	help.fr = "Après avoir modifié ce paramètre, vous devez déclencher vous-même une mise à jour forcée de l'app pour que le changement soit éffectif." 
