@@ -117,26 +117,6 @@ setup_sources() {
 
 }
 
-compile() {
-    pushd "$install_dir"
-    ynh_hide_warnings npm install @yao-pkg/pkg
-    popd
-    pushd "$install_dir/src"
-    ynh_hide_warnings npm ci
-    ynh_hide_warnings npm run build
-
-    ynh_hide_warnings ../node_modules/.bin/pkg DocService --options max_old_space_size=4096 -o $install_dir/documentserver/server/DocService/docservice
-    ynh_hide_warnings ../node_modules/.bin/pkg FileConverter -o $install_dir/documentserver/server/FileConverter/converter
-    ynh_hide_warnings ../node_modules/.bin/pkg Metrics -o $install_dir/documentserver/server/Metrics/metrics
-    popd
-
-    # Activate smartphone editor
-    sed -i 's/isSupportEditFeature=()=>!1/isSupportEditFeature=()=>!0/g' $install_dir/documentserver/web-apps/apps/*/mobile/dist/js/app.js
-    
-    # Avoid taking up space unnecessarily
-    ynh_hide_info "$install_dir/src"
-}
-
 add_services_in_ynh() {
     systemctl enable "$app.service" --quiet
     yunohost service add "$app" --description="$app" --log="/var/log/$app/$app.log"
