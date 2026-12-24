@@ -31,9 +31,6 @@ init_settings() {
         reject_unauthorized=true
     fi
     reject_unauthorized=${reject_unauthorized,,}
-    # if official_build was set previously, invert the value
-    official_build=${official_build:-0}
-    ynh_app_setting_set_default --key=rebuild_without_limitations --value="$((1-official_build))" # true
     
     ynh_app_setting_set_default --key=phone_edition --value="true"
     
