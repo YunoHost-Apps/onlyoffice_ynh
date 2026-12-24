@@ -103,8 +103,8 @@ setup_sources() {
     ynh_replace --match=".*/etc/nginx/includes/ds-cache.conf.*" --replace='sed "/set $cache_tag /s/.*/set \$cache_tag \"$HASH\";/" /etc/nginx/conf.d/'$domain'.d/'$app'.conf' --file="$install_dir/bin/documentserver-flush-cache"
     ynh_replace --match="documentserver-flush-cache" --replace="$install_dir/bin/documentserver-flush-cache" --file="$install_dir/bin/documentserver-generate-allfonts"
     ynh_replace --match="documentserver-static-gzip" --replace="$install_dir/bin/documentserver-static-gzip" --file="$install_dir/bin/documentserver-generate-allfonts"
-    ynh_hide_info "$conf_dir/nginx/ds.conf"
-    ln -s /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/ds.conf"
+    # ynh_hide_info ynh_safe_rm "$conf_dir/nginx/ds.conf"
+    ln -sfn /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/ds.conf"
     ynh_hide_info "$conf_dir/nginx/includes/ds-docservice.conf"
     ln -s /etc/nginx/conf.d/$domain.d/$app.conf "$conf_dir/nginx/includes/ds-docservice.conf"
 
