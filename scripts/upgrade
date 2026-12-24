@@ -55,23 +55,6 @@ ynh_script_progression "Upgrading $app..."
 
 setup_sources
 
-#=================================================
-# COMPILE ONLYOFFICE
-#=================================================
-
-#if [[ "$rebuild_without_limitations" == "1" ]] ; then
-#    ynh_script_progression "Compiling $app..."
-
-#    compile
-#fi
-
-
-#=================================================
-# SETUP REDIS DB
-#=================================================
-#ynh_script_progression "Configuring Redis db..."
-
-#configure_redis
 
 #=================================================
 # UPDATE A CONFIG FILE
