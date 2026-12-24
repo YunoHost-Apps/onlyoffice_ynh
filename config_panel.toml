@@ -52,12 +52,3 @@ services = ["__APP__-docservice"]
 	example = "1m"
 	pattern.regexp = '^\d+m$'
 	pattern.error = "Provide a value in minutes like '1m'"
-
-[main.limitations]
-name.en = "Limitations"
-
-	[main.limitations.phone_edition]
-	ask.en = "Allow edition on smartphone"
-	ask.fr = "Autoriser l'édition sur smartphone"
-	type = "boolean"
-	default = 1
