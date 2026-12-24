@@ -56,7 +56,7 @@ services = ["__APP__-docservice"]
 [main.limitations]
 name.en = "Limitations"
 
-	[main.limitations.phone]
+	[main.limitations.phone_edition]
 	ask.en = "Allow edition on smartphone"
 	ask.fr = "Autoriser l'édition sur smartphone"
 	type = "boolean"
