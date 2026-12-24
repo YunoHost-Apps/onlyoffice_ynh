@@ -10,8 +10,7 @@ source /usr/share/yunohost/helpers
 #=================================================
 # INITIALIZE AND STORE SETTINGS
 #=================================================
-# test
-autoassembly_enable=true
+
 init_settings
 
 #=================================================
