@@ -81,7 +81,7 @@ setup_sources() {
     ynh_safe_rm "$install_dir/deb"
 
         # Activate smartphone editor
-    if [[ "$phone_edition" == "1" ]]; then
+    if [[ "$phone_edition" == "1" || "${phone_edition,,}" == "true" ]]; then
     sed -i 's/isSupportEditFeature=()=>!1/isSupportEditFeature=()=>!0/g' $install_dir/documentserver/web-apps/apps/*/mobile/dist/js/app.js
     fi
 
