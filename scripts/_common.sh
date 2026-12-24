@@ -35,6 +35,8 @@ init_settings() {
     official_build=${official_build:-0}
     ynh_app_setting_set_default --key=rebuild_without_limitations --value="$((1-official_build))" # true
     
+    ynh_app_setting_set_default --key=phone_edition --value="true"
+    
     # Renew cache tag
     cache_tag=$(date +'%Y.%m.%d-%H%M' | openssl md5 | awk '{print $2}')
     ynh_app_setting_set --app="$app" --key=cache_tag --value="$cache_tag"
