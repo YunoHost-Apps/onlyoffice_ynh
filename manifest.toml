@@ -63,7 +63,7 @@ ram.runtime = "800M"
     help.en = "Disabling this option allows OnlyOffice to accept unauthenticated HTTPS requests, which can be useful if your server is not exposed to the internet and cannot obtain a Let's Encrypt certificate."
     help.fr = "Désactiver cette option permet à OnlyOffice d'accepter les requêtes HTTPS non authentifiées, ce qui peut être utile si votre serveur n'est pas exposé sur internet et ne peut pas obtenir de certificat Let's Encrypt."
 
-	[install.phone]
+	[install.phone_edition]
 	ask.en = "Allow edition on smartphone"
 	ask.fr = "Autoriser l'édition sur smartphone"
 	type = "boolean"
