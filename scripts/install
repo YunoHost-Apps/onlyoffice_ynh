@@ -21,16 +21,6 @@ ynh_script_progression "Setting up source files..."
 setup_sources
 
 #=================================================
-# COMPILE ONLYOFFICE
-#=================================================
-
-#if [[ "$rebuild_without_limitations" == "1" ]] ; then
-#    ynh_script_progression "Compiling $app..."
-#    compile
-#fi
-
-
-#=================================================
 # APP INITIAL CONFIGURATION
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
