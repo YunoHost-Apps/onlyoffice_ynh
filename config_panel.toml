@@ -26,7 +26,7 @@ services = ["nginx", "__APP__"]
 
 [main.auto_assembly]
 name.en = "Automatic forcesaving"
-services = ["__APP__-docservice"]
+services = ["__APP__"]
 
 	[main.auto_assembly.autoassembly_enable]
 	ask.en = "Enable automatic forcesaving"
