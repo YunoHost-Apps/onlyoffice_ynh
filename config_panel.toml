@@ -4,7 +4,7 @@ version = "1.0"
 
 [main.integration]
 name.en = "Integration"
-services = ["nginx", "__APP__-docservice"]
+services = ["nginx", "__APP__"]
 
 	[main.integration.allowed_urls]
 	ask.en = "List of web addresses authorized to integrate the OnlyOffice editor separated by space"
@@ -26,7 +26,7 @@ services = ["nginx", "__APP__-docservice"]
 
 [main.auto_assembly]
 name.en = "Automatic forcesaving"
-services = ["__APP__-docservice"]
+services = ["__APP__"]
 
 	[main.auto_assembly.autoassembly_enable]
 	ask.en = "Enable automatic forcesaving"
@@ -53,13 +53,11 @@ services = ["__APP__-docservice"]
 	pattern.regexp = '^\d+m$'
 	pattern.error = "Provide a value in minutes like '1m'"
 
-[main.rebuild]
-name.en = "Limitations"
-
-	[main.rebuild.rebuild_without_limitations]
-	ask.en = "Remove usage limitations"
-	ask.fr = "Supprimer les limites d'usage"
+    [main.limitations]
+    name.en = "Limitations"
+    [main.limitations.phone_edition]
+	ask.en = "Allow edition on smartphone"
+	ask.fr = "Autoriser l'édition sur smartphone"
 	type = "boolean"
-	default = 1
-	help.en = "Recompile binaries in order to remove usage limitations (number of users, opened documents, smartphone usage). Note: the install and upgrade will be slower. After changing this setting you should trigger a force upgrade of this app by yourself to be effective." 
-	help.fr = "Recompile les binaires afin de supprimer les limitations d'utilisation (nombre d'utilisateurs, documents ouverts, utilisation sur smartphone). NB: l'installation et la mise à jour seront plus lentes. Après avoir modifié ce paramètre, vous devez déclencher vous-même une mise à jour forcée de l'app pour que le changement soit éffectif." 
+    help.en = "After changing this setting you should trigger a force upgrade of this app by yourself to be effective." 
+	help.fr = "Après avoir modifié ce paramètre, vous devez déclencher vous-même une mise à jour forcée de l'app pour que le changement soit éffectif." 

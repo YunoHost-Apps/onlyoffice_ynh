@@ -7,38 +7,12 @@
 source _common.sh
 source /usr/share/yunohost/helpers
 
-#=================================================
-# REMOVE SYSTEM CONFIGURATIONS
-#=================================================
-ynh_script_progression "Removing system configurations related to $app..."
-
-ynh_config_remove_logrotate
-
-for service in "$app-converter" "$app-docservice" "$app-metrics" "$app"; do
-    if ynh_hide_warnings yunohost service status "$service" >/dev/null
-    then
-        yunohost service remove "$service"
-    fi
-    ynh_config_remove_systemd "$service"
-done
+ynh_config_remove_systemd
 
 ynh_config_remove_nginx
 
 ynh_safe_rm "/etc/cron.d/$app"
 
-#=================================================
-# REMOVE RABBIT MQ VHOST
-#=================================================
-ynh_script_progression "Removing Rabbitmq vhost $app..."
-
-ynh_rabbitmq_remove_vhost
-
-#=================================================
-# REMOVE REDIS DB
-#=================================================
-ynh_script_progression "Removing Redis db..."
-
-ynh_redis_remove_db $redis_db
 
 #=================================================
 # REMOVE VARIOUS FILES

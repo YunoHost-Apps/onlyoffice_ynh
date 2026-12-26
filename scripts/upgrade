@@ -45,6 +45,9 @@ if dpkg-query --show onlyoffice-documentserver &> /dev/null; then
     done
 fi
 
+# upgrade from <=9.4.0
+ynh_purge_old_versions
+
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
@@ -52,29 +55,6 @@ ynh_script_progression "Upgrading $app..."
 
 setup_sources
 
-#=================================================
-# COMPILE ONLYOFFICE
-#=================================================
-
-if [[ "$rebuild_without_limitations" == "1" ]] ; then
-    ynh_script_progression "Compiling $app..."
-
-    compile
-fi
-
-#=================================================
-# SETUP RABBIT MQ VHOST
-#=================================================
-ynh_script_progression "Configuring rabbitmq vhost $app..."
-
-ynh_rabbitmq_setup_vhost
-
-#=================================================
-# SETUP REDIS DB
-#=================================================
-ynh_script_progression "Configuring Redis db..."
-
-configure_redis
 
 #=================================================
 # UPDATE A CONFIG FILE

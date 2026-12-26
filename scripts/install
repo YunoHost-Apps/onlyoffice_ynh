@@ -21,29 +21,6 @@ ynh_script_progression "Setting up source files..."
 setup_sources
 
 #=================================================
-# COMPILE ONLYOFFICE
-#=================================================
-
-if [[ "$rebuild_without_limitations" == "1" ]] ; then
-    ynh_script_progression "Compiling $app..."
-    compile
-fi
-
-#=================================================
-# SETUP RABBIT MQ VHOST
-#=================================================
-ynh_script_progression "Configuring Rabbitmq vhost $app..."
-
-ynh_rabbitmq_setup_vhost
-
-#=================================================
-# SETUP REDIS DB
-#=================================================
-ynh_script_progression "Configuring Redis db..."
-
-configure_redis
-
-#=================================================
 # APP INITIAL CONFIGURATION
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
@@ -68,16 +45,6 @@ pushd "$install_dir"
 popd 
 
 #=================================================
-# SETUP DATABASE
-#=================================================
-ynh_script_progression "Populating postgresql database $app..."
-
-db_dump="$install_dir/documentserver/server/schema/postgresql/createdb.sql"
-echo "alter table doc_changes owner to $app;" >> $db_dump
-echo "alter table task_result owner to $app;" >> $db_dump
-ynh_psql_db_shell $app < "$install_dir/documentserver/server/schema/postgresql/createdb.sql"
-
-#=================================================
 # SYSTEM CONFIGURATION
 #=================================================
 ynh_script_progression "Adding system configurations related to $app..."
@@ -94,6 +61,7 @@ ynh_hide_warnings $install_dir/bin/documentserver-generate-allfonts.sh
 #=================================================
 # START SERVICES
 #=================================================
+ynh_script_progression "Starting $app service..."
 
 ynh_systemctl --action=start --service="$app" 
 
